@@ -8,7 +8,7 @@ export declare const DEMO_ACCOUNT: {
 
 export declare function ensureDemoAccount(
   prisma: PrismaClient,
-  uploadDir?: string,
+  size: number,
 ): Promise<{
   email: string;
   password: string;

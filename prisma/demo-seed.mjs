@@ -149,6 +149,10 @@ const SAMPLE_ANALYSIS_DATA = {
  * Ensures the portfolio demo account, sample PDF, and generated analysis report exist.
  * Safe to run repeatedly; restores deleted sample records or missing PDF storage on demand.
  */
+/**
+ * @param {import("@prisma/client").PrismaClient} prisma
+ * @param {number} size
+ */
 export async function ensureDemoAccount(prisma, size) {
   let user = await prisma.user.findUnique({ where: { email: DEMO_ACCOUNT.email } });
   if (!user) {
@@ -171,7 +175,7 @@ export async function ensureDemoAccount(prisma, size) {
         originalName: DEMO_ORIGINAL_NAME,
         storedName: DEMO_STORED_NAME,
         mimeType: "application/pdf",
-        size,
+        size: size,
         parsedText: SAMPLE_PARSED_TEXT,
       },
     });

@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export async function POST() {
   try {
     const size = await ensureDemoPdf();
-    const demo = await ensureDemoAccount(prisma, String(size));
+    const demo = await ensureDemoAccount(prisma, size);
 
     return Response.json({
       ok: true,
