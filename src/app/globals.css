@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-parchment text-ink antialiased;
+}
+
+::selection {
+  background: #1f6f5b;
+  color: #f4efe4;
+}
+
+@media print {
+  header,
+  footer,
+  button {
+    display: none !important;
+  }
+}

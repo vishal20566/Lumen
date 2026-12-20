@@ -1,0 +1,32 @@
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+
+# Build output
+.next/
+dist/
+build/
+*.tsbuildinfo
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# User uploads
+uploads/
+
+# Operating system and editor
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+*.log
