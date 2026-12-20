@@ -1,3 +1,4 @@
+
 import { jsonError } from "@/lib/errors";
 
 type DemoUser = {
@@ -7,8 +8,9 @@ type DemoUser = {
 export function isDemoUser(user: DemoUser): boolean {
     const demoEmail = process.env.DEMO_USER_EMAIL?.trim().toLowerCase();
 
+    // If no demo account is configured, no user is treated as a demo user.
     if (!demoEmail) {
-        throw new Error("DEMO_USER_EMAIL is not configured.");
+        return false;
     }
 
     return user.email?.trim().toLowerCase() === demoEmail;
