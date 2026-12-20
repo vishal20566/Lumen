@@ -19,23 +19,24 @@
     "seed": "node prisma/seed.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
     "@prisma/client": "^6.7.0",
-    "prisma": "^6.7.0",
     "bcryptjs": "^3.0.2",
     "next": "^15.5.4",
     "next-auth": "5.0.0-beta.29",
+    "prisma": "^6.7.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "zod": "^3.24.4"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.15.3",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
     "autoprefixer": "^10.4.21",
     "concurrently": "^9.1.2",
-    "@eslint/eslintrc": "^3.3.1",
     "eslint": "^9.26.0",
     "eslint-config-next": "^15.5.4",
     "postcss": "^8.5.3",
