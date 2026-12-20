@@ -1,48 +1,128 @@
-# Lumen — AI-Powered Resume Analyzer
+Lumen — AI Resume Analyzer
 
-Upload a PDF resume, extract skills, score ATS readiness, match a job description, and get role recommendations.
+Analyze your resume. Understand your strengths. Find your next opportunity.
 
-## Stack
+Lumen is a full-stack AI-powered resume analyzer that helps job seekers evaluate their resumes, identify skill gaps, measure ATS compatibility, and discover relevant job opportunities.
 
-- **App:** Next.js (App Router, React, Tailwind) — UI and API
-- **Auth:** Auth.js credentials + HTTP-only session cookies
-- **Database:** PostgreSQL via Prisma
-- **Analysis:** Python FastAPI (PDF parse, skill extraction, ATS scoring). Optional OpenAI for richer suggestions.
+🌐 Live Demo: https://lumen-coral-rho.vercel.app/
 
-## Local development
+✨ Features
+Resume Parsing: Upload PDF resumes and automatically extract relevant information.
+ATS Scoring: Evaluate resumes using an Applicant Tracking System (ATS) scoring engine.
+Skill Extraction: Identify technical skills, tools, and technologies mentioned in resumes.
+Job Matching: Compare resume skills against a job description.
+Skill Gap Analysis: Identify missing skills and areas for improvement.
+AI-Powered Suggestions: Generate actionable recommendations to improve resume quality.
+Job Recommendations: Discover relevant job opportunities based on extracted skills.
+User Authentication: Secure registration and login.
+Demo Account: Explore the application without creating an account.
+Cloud Storage: Store uploaded PDF resumes using Cloudflare R2.
+🛠️ Tech Stack
+Layer               Technologies
+Frontend	        Next.js 15, React 19, TypeScript
+Backend             FastAPI, Python
+Database	        PostgreSQL, Neon
+ORM	                Prisma
+AI Integration	    OpenAI API
+Authentication	    NextAuth.js
+File Storage	    Cloudflare R2
+Frontend Hosting	Vercel
+Backend Hosting	    Render
 
-You need Node 20+, Python 3.9+, Docker (for Postgres), and a PDF resume.
+🏗️ Architecture
 
-```bash
-cp .env.example .env
-# set AUTH_SECRET to a long random string:
-# openssl rand -base64 32
+Lumen uses a distributed architecture with separate frontend, AI backend, database, and file storage services.
 
-docker compose up -d postgres
+Application flow:
+
+Users interact with the Next.js frontend.
+Next.js handles authentication and application APIs.
+Prisma communicates with the hosted Neon PostgreSQL database.
+Uploaded PDF resumes are stored in Cloudflare R2.
+The FastAPI service extracts resume information and performs analysis.
+AI-powered recommendations are generated using OpenAI when configured.
+🚀 Live Application
+
+Visit Lumen:
+
+https://lumen-coral-rho.vercel.app/
+
+You can explore the application using the Continue as Demo User option on the sign-in page.
+
+💻 Local Development
+Prerequisites
+Node.js
+Python 3.12+
+PostgreSQL (or a Neon PostgreSQL database)
+npm
+Installation
+
+Clone the repository:
+
+bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd resume-analyzer
+
+
+Install dependencies:
+
+bash
 npm install
-npx prisma migrate dev --name init
-npm run db:seed
+
+
+Install Python dependencies:
+
+bash
+cd ai-service
+pip install -r requirements.txt
+cd ..
+
+
+Configure environment variables using .env.example.
+
+Make sure your database connection, authentication settings, AI service configuration, and storage credentials are configured.
+
+Generate the Prisma client:
+
+bash
+npx prisma generate
+
+
+Apply database migrations:
+
+bash
+npx prisma migrate deploy
+
+
+Start the application:
+
+bash
 npm run dev
-```
 
-Open [http://localhost:3000](http://localhost:3000) to view the public landing page, click **Try live demo** (or sign in with `demo@lumen.app` / `DemoUser123!`), or create an account and upload a PDF.
 
-Optional: set `OPENAI_API_KEY` before starting the AI service to swap rule-based suggestions for GPT output.
+The frontend will be available at:
 
-## Production (Docker)
+http://localhost:3000
 
-```bash
-export AUTH_SECRET=$(openssl rand -base64 32)
-docker compose up --build
-```
+🔐 Security
+Environment variables are used for sensitive configuration.
+Authentication protects user-specific resources.
+Resume access is restricted to the authenticated owner.
+Demo account mutations are restricted.
+Uploaded files are stored separately from the application filesystem.
+🎯 Project Goals
 
-Then open [http://localhost:3000](http://localhost:3000).
+Lumen was built to demonstrate practical full-stack development skills, including:
 
-## App map
+Building modern applications with Next.js and TypeScript.
+Developing REST APIs using FastAPI.
+Integrating AI-powered functionality.
+Designing relational database schemas with Prisma.
+Implementing authentication and authorization.
+Working with cloud object storage.
+Deploying distributed applications using cloud platforms.
 
-| Path | What it does |
-| --- | --- |
-| `/` | Public landing page (when signed out) or Dashboard (when signed in) |
-| `/upload` | PDF upload + parse |
-| `/resumes/:id` | Parsed text + job description matching |
-| `/analyses/:id` | ATS score, skills, gaps, suggestions, jobs |
+👨‍💻 Author
+Developed as a full-stack portfolio project.
+
+Lumen — Making resume improvement smarter.
