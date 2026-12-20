@@ -163,6 +163,7 @@ export async function ensureDemoAccount(prisma, size) {
         passwordHash: await hash(DEMO_ACCOUNT.password, 10),
       },
     });
+
   }
 
   let resume = await prisma.resume.findFirst({
@@ -175,7 +176,7 @@ export async function ensureDemoAccount(prisma, size) {
         originalName: DEMO_ORIGINAL_NAME,
         storedName: DEMO_STORED_NAME,
         mimeType: "application/pdf",
-        size: size,
+        size: Number(size),
         parsedText: SAMPLE_PARSED_TEXT,
       },
     });
