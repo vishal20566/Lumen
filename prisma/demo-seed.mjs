@@ -1,5 +1,3 @@
-import fs from "node:fs/promises";
-import path from "node:path";
 import { hash } from "bcryptjs";
 
 export const DEMO_ACCOUNT = {
@@ -147,27 +145,11 @@ const SAMPLE_ANALYSIS_DATA = {
   wordCount: 59,
 };
 
-async function ensureSamplePdfFile(uploadDir) {
-  const rootSample = path.resolve(DEMO_ORIGINAL_NAME);
-  const targetDir = path.resolve(uploadDir);
-  const targetPath = path.join(targetDir, DEMO_STORED_NAME);
-
-  await fs.mkdir(targetDir, { recursive: true });
-  try {
-    const existing = await fs.stat(targetPath);
-    return existing.size;
-  } catch {
-    const bytes = await fs.readFile(rootSample);
-    await fs.writeFile(targetPath, bytes);
-    return bytes.length;
-  }
-}
-
 /**
  * Ensures the portfolio demo account, sample PDF, and generated analysis report exist.
  * Safe to run repeatedly; restores deleted sample records or missing PDF storage on demand.
  */
-export async function ensureDemoAccount(prisma, uploadDir = process.env.UPLOAD_DIR || "uploads") {
+export async function ensureDemoAccount(prisma, size) {
   let user = await prisma.user.findUnique({ where: { email: DEMO_ACCOUNT.email } });
   if (!user) {
     user = await prisma.user.create({
@@ -178,8 +160,6 @@ export async function ensureDemoAccount(prisma, uploadDir = process.env.UPLOAD_D
       },
     });
   }
-
-  const size = await ensureSamplePdfFile(uploadDir);
 
   let resume = await prisma.resume.findFirst({
     where: { userId: user.id, storedName: DEMO_STORED_NAME },
